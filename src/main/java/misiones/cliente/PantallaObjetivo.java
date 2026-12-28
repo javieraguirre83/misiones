@@ -1,6 +1,7 @@
 package misiones.cliente;
 
 import misiones.core.Cosas;
+import misiones.core.Progreso;
 import misiones.modelo.Tipo;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -49,6 +50,63 @@ public class PantallaObjetivo extends Screen {
         if (tipo == Tipo.VIAJAR) cantidadTxt = "1000";
         if (tipo == Tipo.SOBREVIVIR) cantidadTxt = "3";
         if (tipo == Tipo.NIVEL) cantidadTxt = "10";
+    }
+
+    /** Same screen, filled with a thing already on the list, to change it. */
+    public PantallaObjetivo(Screen anterior, Tipo tipo, Cosa inicial, Consumer<Cosa> alListo) {
+        this(anterior, tipo, alListo);
+        cargar(inicial);
+    }
+
+    /** Reads "id[ench=lvl,...,adorno=x]" back into the fields of this screen. */
+    private void cargar(Cosa c) {
+        String obj = c.objetivo();
+        cantidadTxt = String.valueOf(c.cantidad());
+        if (obj.startsWith("altura:")) {
+            clase = obj.startsWith("altura:<=") ? "altura_abajo" : "altura_arriba";
+            cantidadTxt = obj.substring(9);
+            return;
+        }
+        String base = obj, detalles = "";
+        int abre = obj.indexOf('[');
+        if (abre >= 0 && obj.endsWith("]")) {
+            base = obj.substring(0, abre);
+            detalles = obj.substring(abre + 1, obj.length() - 1);
+        }
+        if (tipo == Tipo.EXPLORAR) {
+            for (String k : List.of("estructura", "bioma", "dimension")) {
+                clase = k;
+                if (buscar(opciones(), base) != null) break;
+            }
+        }
+        elegido = buscar(opciones(), base);
+        if (elegido == null && !base.equals("*")) {
+            // Not in the lists (e.g. from the catalog): keep it with its own name and icon
+            elegido = new Listas.Entrada(base, Progreso.nombreObjetivo(tipo, base, ""), c.icono());
+        }
+        if (detalles.isEmpty()) return;
+        List<Listas.Entrada> todos = Listas.encantamientos();
+        for (String d : detalles.split(",")) {
+            int igual = d.indexOf('=');
+            if (igual < 0) continue;
+            String clave = d.substring(0, igual).trim(), valor = d.substring(igual + 1).trim();
+            if (clave.equals("adorno")) {
+                if (valor.equals("*")) adorno = new Listas.Entrada("*", Component.translatable("misiones.obj.cualquier_adorno"), new ItemStack(Items.SMITHING_TABLE));
+                else {
+                    Listas.Entrada a = buscar(Listas.adornos(), valor);
+                    adorno = a != null ? a : new Listas.Entrada(valor, Component.literal(valor), new ItemStack(Items.SMITHING_TABLE));
+                }
+                continue;
+            }
+            int nivel = PantallaMenu.numero(valor, 1);
+            Listas.Entrada e = buscar(todos, Cosas.normalizar(clave));
+            encantos.add(new Encanto(Cosas.normalizar(clave), nivel, e != null ? e.nombre() : Component.literal(clave)));
+        }
+    }
+
+    private static Listas.Entrada buscar(List<Listas.Entrada> lista, String id) {
+        for (Listas.Entrada e : lista) if (e.id().equals(id)) return e;
+        return null;
     }
 
     // ---------- what this type needs ----------

@@ -103,10 +103,20 @@ public final class Acciones {
                         if (t instanceof CompoundTag c) nueva.recompensas.add(new Recompensa(c.getStringOr("objeto", "xp"), Math.max(1, c.getIntOr("cantidad", 1))));
                     }
                     if (editar) {
-                        // Keep the progress of things that did not change; keep chain / daily marks
-                        for (int i = 0; i < nueva.objetivos.size() && i < m.objetivos.size(); i++) {
-                            Objetivo antes = m.objetivos.get(i), ahora = nueva.objetivos.get(i);
-                            if (nueva.tipo == m.tipo && antes.objetivo.equals(ahora.objetivo)) {
+                        // Keep the progress of each thing that is still the same thing (its amount or
+                        // enchantments may have changed); another thing starts from zero. Keep chain / daily marks.
+                        if (nueva.tipo == m.tipo) {
+                            boolean[] usado = new boolean[m.objetivos.size()];
+                            for (int i = 0; i < nueva.objetivos.size(); i++) {
+                                Objetivo ahora = nueva.objetivos.get(i);
+                                int elegido = -1;
+                                if (i < m.objetivos.size() && mismaCosa(m.objetivos.get(i).objetivo, ahora.objetivo)) elegido = i;
+                                for (int k = 0; elegido < 0 && k < m.objetivos.size(); k++) {
+                                    if (!usado[k] && mismaCosa(m.objetivos.get(k).objetivo, ahora.objetivo)) elegido = k;
+                                }
+                                if (elegido < 0 || usado[elegido]) continue;
+                                usado[elegido] = true;
+                                Objetivo antes = m.objetivos.get(elegido);
                                 ahora.progreso = Math.min(antes.progreso, ahora.cantidad);
                                 ahora.base = antes.base;
                             }
@@ -275,4 +285,10 @@ public final class Acciones {
     }
 
     private Acciones() {}
+
+    /** Same thing without its details: "minecraft:diamond_sword[...]" and "minecraft:diamond_sword" match. */
+    private static boolean mismaCosa(String a, String b) {
+        int ia = a.indexOf('['), ib = b.indexOf('[');
+        return (ia < 0 ? a : a.substring(0, ia)).equals(ib < 0 ? b : b.substring(0, ib));
+    }
 }

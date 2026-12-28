@@ -110,9 +110,8 @@ public class PantallaLista extends Screen implements DatosCliente.Actualizable {
             MutableComponent desc = Progreso.descripcion(m, false);
             if (!m.recompensas.isEmpty()) desc.append(Component.literal("  ").append(Component.translatable("misiones.pantalla.premio", Progreso.recompensas(m))).withStyle(ChatFormatting.AQUA));
             int anchoTexto = der - izq - 34;
-            List<FormattedCharSequence> lineas = font.split(desc, anchoTexto);
-            if (!lineas.isEmpty()) g.text(font, lineas.get(0), izq + 26, y + 14, m.completada ? 0xFF888888 : 0xFFFFFFFF);
-            if (encima && lineas.size() > 1) tooltip = desc;
+            g.text(font, Texto.cortar(font, desc, anchoTexto), izq + 26, y + 14, m.completada ? 0xFF888888 : 0xFFFFFFFF);
+            if (encima && !Texto.cabe(font, desc, anchoTexto)) tooltip = desc;
 
             // Progress bar
             int barraIzq = izq + 26, barraDer = der - 8, barraY = y + 26;

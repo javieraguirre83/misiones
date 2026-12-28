@@ -11,7 +11,7 @@ Generador de misiones para darle un **objetivo** a cada partida: desde "consigue
 
 ## ⬇️ Descargar
 
-**[Descargar el mod (.jar)](https://github.com/javieraguirre83/misiones/releases/download/ultima/Misiones-2.5.0-forge-26.2.jar)**
+**[Descargar el mod (.jar)](https://github.com/javieraguirre83/misiones/releases/download/ultima/Misiones-2.5.1-forge-26.2.jar)**
 
 1. Descarga el archivo `.jar` (si tenías una versión anterior, borra el `.jar` viejo de la carpeta `mods`).
 2. Abre la carpeta `mods`:
@@ -51,6 +51,8 @@ El menú (M) tiene 5 pestañas:
    - **Encantamientos** que debe tener, uno o varios con su nivel mínimo (en conseguir, cofre, equipar, encantar, pescar y comerciar).
    - **Adorno** de herrería: ninguno, cualquiera o uno específico (en conseguir, cofre y equipar).
    - Dale *Listo*. Puedes agregar varias cosas a la misma misión (por ejemplo, las 4 piezas de una armadura). Cada una tiene una **✕** para quitarla.
+   - **Para cambiar una cosa ya agregada, dale clic**: se abre la misma pantalla con todo lo que tenía (qué, cuánto, encantamientos, adorno). Cambias lo que quieras y con *Listo* queda en el mismo lugar. Si solo cambias la cantidad o los encantamientos, el avance se conserva; si la cambias por otra cosa, el avance de esa cosa empieza de cero.
+   - Si el texto no cabe, se corta con "…" y **al pasar el ratón encima ves todo lo que pide** (también en *Mis misiones* y en la lista de la **J**).
 3. **Premios** (opcional): *+ Premio* para agregar experiencia u objetos, *Quitar* para borrarlos.
 4. *Crear misión*.
 

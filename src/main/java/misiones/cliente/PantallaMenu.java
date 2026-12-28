@@ -291,9 +291,8 @@ public class PantallaMenu extends Screen implements DatosCliente.Actualizable {
             MutableComponent desc = Progreso.descripcion(m, false);
             if (!m.recompensas.isEmpty()) desc.append(Component.literal("  ").append(Component.translatable("misiones.pantalla.premio", Progreso.recompensas(m))).withStyle(ChatFormatting.AQUA));
             linea.append(desc);
-            List<FormattedCharSequence> partes = font.split(linea, der - izq - 30);
-            if (!partes.isEmpty()) g.text(font, partes.get(0), izq + 23, y + 4, m.completada ? 0xFF888888 : 0xFFFFFFFF);
-            if (encima && partes.size() > 1) tooltip = linea;
+            g.text(font, Texto.cortar(font, linea, der - izq - 30), izq + 23, y + 4, m.completada ? 0xFF888888 : 0xFFFFFFFF);
+            if (encima && !Texto.cabe(font, linea, der - izq - 30)) tooltip = linea;
             float avance = PantallaLista.avance(m);
             g.fill(izq + 23, y + 16, der - 6, y + 18, 0xFF333333);
             g.fill(izq + 23, y + 16, izq + 23 + (int) ((der - 6 - izq - 23) * avance), y + 18, m.completada ? 0xFF55FF55 : 0xFFFFAA00);
@@ -486,6 +485,29 @@ public class PantallaMenu extends Screen implements DatosCliente.Actualizable {
         rebuildWidgets();
     }
 
+    private int mouseXAg, mouseYAg;
+    private Component tooltipAg = null;
+
+    /** Which row of things the mouse is over (not on its ✕), or -1. */
+    private int filaCosa(double mx, double my) {
+        if (pestana != Pestana.AGREGAR || tipo == Tipo.LIBRE) return -1;
+        if (mx < izq || mx >= der - 20) return -1;
+        int y = yCosas();
+        if (my < y - 1) return -1;
+        int i = (int) ((my - (y - 1)) / 18);
+        return i >= 0 && i < Math.min(cosas.size(), maxFilasCosas()) ? i : -1;
+    }
+
+    /** Opens the "add a thing" screen filled with this thing; Done puts it back in the same place. */
+    private void editarCosa(int i) {
+        PantallaObjetivo.Cosa actual = cosas.get(i);
+        minecraft.gui.setScreen(new PantallaObjetivo(this, tipo, actual, c -> {
+            if (i < cosas.size()) cosas.set(i, c);
+            else cosas.add(c);
+            rebuildWidgets();
+        }));
+    }
+
     private void dibujarAgregar(GuiGraphicsExtractor g) {
         g.text(font, Component.translatable("misiones.menu.tipo"), izq, fila(0) + 6, 0xFFFFFFFF);
         g.text(font, Component.translatable("misiones.menu.dificultad"), izq + 50 + 150 + 6, fila(0) + 6, 0xFFFFFFFF);
@@ -507,12 +529,19 @@ public class PantallaMenu extends Screen implements DatosCliente.Actualizable {
             for (int i = 0; i < filas; i++) {
                 PantallaObjetivo.Cosa c = cosas.get(i);
                 int yy = y + i * 18;
+                // Click a thing to edit it; hover shows the whole text
+                boolean encima = filaCosa(mouseXAg, mouseYAg) == i;
+                if (encima) g.fill(izq, yy - 1, der - 20, yy + 17, 0x33FFFFFF);
                 if (!c.icono().isEmpty()) g.item(c.icono(), izq + 2, yy);
                 MutableComponent t = Component.empty();
                 if (tipo != Tipo.LOGROS && (tipo != Tipo.EXPLORAR || c.cantidad() > 1)) t.append(Component.literal(c.cantidad() + " × ").withStyle(ChatFormatting.GOLD));
                 t.append(c.nombre());
-                List<FormattedCharSequence> partes = font.split(t, der - izq - 46);
-                if (!partes.isEmpty()) g.text(font, partes.get(0), izq + 22, yy + 4, 0xFFFFFFFF);
+                int ancho = der - izq - 46;
+                g.text(font, Texto.cortar(font, t, ancho), izq + 22, yy + 4, 0xFFFFFFFF);
+                if (encima) {
+                    MutableComponent tip = t.copy().append(Component.literal("\n")).append(Component.translatable("misiones.menu.clic_editar").withStyle(ChatFormatting.GRAY));
+                    tooltipAg = tip;
+                }
             }
             if (cosas.size() > filas) {
                 g.text(font, Component.translatable("misiones.menu.y_mas", cosas.size() - filas).withStyle(ChatFormatting.GRAY), izq + 22, y + filas * 18 + 2, -1);
@@ -668,7 +697,13 @@ public class PantallaMenu extends Screen implements DatosCliente.Actualizable {
         switch (pestana) {
             case MISIONES -> dibujarMisiones(g, mouseX, mouseY);
             case GENERAR -> dibujarGenerar(g);
-            case AGREGAR -> dibujarAgregar(g);
+            case AGREGAR -> {
+                mouseXAg = mouseX;
+                mouseYAg = mouseY;
+                tooltipAg = null;
+                dibujarAgregar(g);
+                if (tooltipAg != null) g.setTooltipForNextFrame(font, font.split(tooltipAg, 260), mouseX, mouseY);
+            }
             case CADENAS -> dibujarCadenas(g);
             case AJUSTES -> dibujarAjustes(g);
         }
@@ -680,6 +715,13 @@ public class PantallaMenu extends Screen implements DatosCliente.Actualizable {
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doble) {
         if (super.mouseClicked(event, doble)) return true;
+        if (pestana == Pestana.AGREGAR) {
+            int fila = filaCosa(event.x(), event.y());
+            if (fila >= 0) {
+                editarCosa(fila);
+                return true;
+            }
+        }
         if (pestana == Pestana.MISIONES) {
             double mx = event.x(), my = event.y();
             if (mx >= izq && mx < der && my >= arriba && my < abajoLista()) {

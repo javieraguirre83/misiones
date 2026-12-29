@@ -58,8 +58,6 @@ public class PantallaLista extends Screen implements DatosCliente.Actualizable {
     public static float avance(Mision m) {
         return AvanceEncantos.avance(m);
     }
-        return total == 0 ? 0F : (float) hecho / total;
-    }
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {

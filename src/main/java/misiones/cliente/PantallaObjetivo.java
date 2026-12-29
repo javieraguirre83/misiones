@@ -208,10 +208,20 @@ public class PantallaObjetivo extends Screen {
             quitar.active = !encantos.isEmpty();
             addRenderableWidget(quitar);
         }
+        if (permiteEncantos()) {
+            // One line per enchantment, each with its own ✕ to remove only that one
+            int y0 = yEncantos(), vis = encantosVisibles();
+            scrollEnc = Math.max(0, Math.min(scrollEnc, encantos.size() - vis));
+            for (int i = 0; i < vis && scrollEnc + i < encantos.size(); i++) {
+                Encanto e = encantos.get(scrollEnc + i);
+                addRenderableWidget(Button.builder(Component.literal("✕"), b -> { encantos.remove(e); rebuildWidgets(); })
+                        .bounds(der - 14, y0 + i * 12, 14, 11).build());
+            }
+        }
         f++;
         if (permiteAdorno()) {
             Component texto = adorno == null ? Component.translatable("misiones.obj.sin_adorno") : adorno.nombre();
-            addRenderableWidget(Button.builder(texto, b -> elegirAdorno()).bounds(x, fila(f + 1), w, 20).build());
+            addRenderableWidget(Button.builder(texto, b -> elegirAdorno()).bounds(x, yAdorno(), w, 20).build());
         }
 
         Button listo = Button.builder(CommonComponents.GUI_DONE, b -> listo()).bounds(width / 2 - 102, height - 28, 100, 20).build();
@@ -219,6 +229,36 @@ public class PantallaObjetivo extends Screen {
         addRenderableWidget(listo);
         addRenderableWidget(Button.builder(CommonComponents.GUI_CANCEL, b -> minecraft.gui.setScreen(anterior))
                 .bounds(width / 2 + 2, height - 28, 100, 20).build());
+    }
+
+    // ---------- layout of the enchantment lines ----------
+
+    private int scrollEnc = 0;
+
+    /** First enchantment line, under the "+ Enchantment / Remove all" row. */
+    private int yEncantos() {
+        return fila(3) + 24;
+    }
+
+    /** How many enchantment lines fit (the rest scroll with the mouse wheel). */
+    private int encantosVisibles() {
+        int espacio = height - 62 - 26 - yEncantos();
+        return Math.max(1, Math.min(encantos.size(), espacio / 12));
+    }
+
+    private int yAdorno() {
+        int lineas = permiteEncantos() ? Math.max(1, encantosVisibles()) : 0;
+        return permiteEncantos() ? yEncantos() + lineas * 12 + 4 : fila(5);
+    }
+
+    @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+        if (permiteEncantos() && encantos.size() > encantosVisibles()) {
+            scrollEnc = Math.max(0, Math.min(encantos.size() - encantosVisibles(), scrollEnc - (int) Math.signum(scrollY)));
+            rebuildWidgets();
+            return true;
+        }
+        return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
     }
 
     private void elegirEncanto() {
@@ -294,17 +334,23 @@ public class PantallaObjetivo extends Screen {
         f++;
         if (permiteEncantos()) {
             g.text(font, Component.translatable("misiones.obj.encantamientos"), izq, fila(f) + 6, 0xFFFFFFFF);
-            MutableComponent lista = Component.empty();
-            if (encantos.isEmpty()) lista.append(Component.translatable("misiones.obj.ninguno"));
-            for (int i = 0; i < encantos.size(); i++) {
-                Encanto e = encantos.get(i);
-                if (i > 0) lista.append(", ");
-                lista.append(e.nombre()).append(" ").append(Component.translatableWithFallback("enchantment.level." + e.nivel(), String.valueOf(e.nivel())));
+            int y0 = yEncantos(), vis = encantosVisibles();
+            if (encantos.isEmpty()) {
+                g.text(font, Component.translatable("misiones.obj.ninguno").withStyle(ChatFormatting.AQUA), izq + 110, y0 + 2, -1);
             }
-            g.textWithWordWrap(font, lista.withStyle(ChatFormatting.AQUA), izq + 110, fila(f) + 23, der - izq - 110, -1);
+            for (int i = 0; i < vis && scrollEnc + i < encantos.size(); i++) {
+                Encanto e = encantos.get(scrollEnc + i);
+                MutableComponent t = e.nombre().copy().append(" ")
+                        .append(Component.translatableWithFallback("enchantment.level." + e.nivel(), String.valueOf(e.nivel())));
+                g.text(font, Texto.cortar(font, t.withStyle(ChatFormatting.AQUA), der - 18 - (izq + 110)), izq + 110, y0 + i * 12 + 2, -1);
+            }
+            if (encantos.size() > vis) {
+                g.text(font, Component.literal("▲▼ " + (scrollEnc + 1) + "-" + (scrollEnc + vis) + " / " + encantos.size()).withStyle(ChatFormatting.GRAY),
+                        izq, y0 + 2, -1);
+            }
         }
         f++;
-        if (permiteAdorno()) g.text(font, Component.translatable("misiones.obj.adorno"), izq, fila(f + 1) + 6, 0xFFFFFFFF);
+        if (permiteAdorno()) g.text(font, Component.translatable("misiones.obj.adorno"), izq, yAdorno() + 6, 0xFFFFFFFF);
         g.textWithWordWrap(font, Component.translatable("misiones.menu.ayuda." + tipo.id).withStyle(ChatFormatting.GRAY),
                 izq, height - 58, der - izq, 0xFFAAAAAA);
     }

@@ -56,12 +56,8 @@ public class PantallaLista extends Screen implements DatosCliente.Actualizable {
 
     /** 0..1 of how much of the mission is done. */
     public static float avance(Mision m) {
-        if (m.completada) return 1F;
-        long hecho = 0, total = 0;
-        for (Objetivo o : m.objetivos) {
-            hecho += Math.min(o.progreso, o.cantidad);
-            total += o.cantidad;
-        }
+        return AvanceEncantos.avance(m);
+    }
         return total == 0 ? 0F : (float) hecho / total;
     }
 
@@ -107,7 +103,7 @@ public class PantallaLista extends Screen implements DatosCliente.Actualizable {
             g.text(font, cabeza, izq + 26, y + 3, -1);
 
             // Second line: what it asks for (cut to fit, full text on hover)
-            MutableComponent desc = Progreso.descripcion(m, false);
+            MutableComponent desc = AvanceEncantos.descripcion(m);
             if (!m.recompensas.isEmpty()) desc.append(Component.literal("  ").append(Component.translatable("misiones.pantalla.premio", Progreso.recompensas(m))).withStyle(ChatFormatting.AQUA));
             int anchoTexto = der - izq - 34;
             g.text(font, Texto.cortar(font, desc, anchoTexto), izq + 26, y + 14, m.completada ? 0xFF888888 : 0xFFFFFFFF);

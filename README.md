@@ -11,7 +11,7 @@ Generador de misiones para darle un **objetivo** a cada partida: desde "consigue
 
 ## ⬇️ Descargar
 
-**[Descargar el mod (.jar)](https://github.com/javieraguirre83/misiones/releases/download/ultima/Misiones-2.5.2-forge-26.2.jar)**
+**[Descargar el mod (.jar)](https://github.com/javieraguirre83/misiones/releases/download/ultima/Misiones-2.5.3-forge-26.2.jar)**
 
 1. Descarga el archivo `.jar` (si tenías una versión anterior, borra el `.jar` viejo de la carpeta `mods`).
 2. Abre la carpeta `mods`:
@@ -49,6 +49,7 @@ El menú (M) tiene 5 pestañas:
    - **Qué**: *Elegir…* abre una lista con buscador (objetos, bloques, criaturas, pociones, estructuras, biomas, logros…). Al inicio está "Lo que sea".
    - **Cantidad** (o bloques, días, nivel, según el tipo). En *Explorar → Estructura* es **cuántas distintas**: por ejemplo, 10 aldeas diferentes.
    - **Encantamientos** que debe tener, uno o varios con su nivel mínimo (en conseguir, cofre, equipar, encantar, pescar y comerciar).
+     En las misiones de **Equipar** y **Conseguir** que piden encantamientos, la lista (J y Mis misiones) muestra **cuántos ya tiene** la mejor pieza que traes (en el inventario, en la mano o puesta) y **cuáles te faltan**, por ejemplo *"Espada de diamante — 3/5 encantamientos (te faltan: Barrido III, Irrompibilidad III)"*, y la barra avanza con eso. La misión se cumple igual que antes (la armadura, puesta).
      Cada encantamiento aparece en su propia línea con una **✕** para quitar **solo ese**; *Quitar todos* los borra de golpe. Si son muchos, se recorren con la rueda del ratón.
    - **Adorno** de herrería: ninguno, cualquiera o uno específico (en conseguir, cofre y equipar).
    - Dale *Listo*. Puedes agregar varias cosas a la misma misión (por ejemplo, las 4 piezas de una armadura). Cada una tiene una **✕** para quitarla.

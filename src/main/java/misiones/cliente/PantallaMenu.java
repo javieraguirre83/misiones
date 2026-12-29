@@ -288,7 +288,7 @@ public class PantallaMenu extends Screen implements DatosCliente.Actualizable {
             MutableComponent linea = Component.literal("#" + (i + 1) + " ").withStyle(ChatFormatting.GOLD)
                     .append(Component.literal("[").append(Component.translatable(m.dificultad.clave())).append("] ").withStyle(m.dificultad.color));
             if (m.completada) linea.append(Component.literal("✔ ").withStyle(ChatFormatting.GREEN));
-            MutableComponent desc = Progreso.descripcion(m, false);
+            MutableComponent desc = AvanceEncantos.descripcion(m);
             if (!m.recompensas.isEmpty()) desc.append(Component.literal("  ").append(Component.translatable("misiones.pantalla.premio", Progreso.recompensas(m))).withStyle(ChatFormatting.AQUA));
             linea.append(desc);
             g.text(font, Texto.cortar(font, linea, der - izq - 30), izq + 23, y + 4, m.completada ? 0xFF888888 : 0xFFFFFFFF);

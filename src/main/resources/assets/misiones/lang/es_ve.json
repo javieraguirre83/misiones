@@ -274,5 +274,7 @@
   "misiones.menu.variacion_ayuda": "% (0 = exactas)",
   "misiones.menu.cuantas_distintas": "Cuántas distintas",
   "misiones.ajustes.variacion": "Variación de cantidades al azar: %s%%",
-  "misiones.menu.clic_editar": "Clic para editar"
+  "misiones.menu.clic_editar": "Clic para editar",
+  "misiones.encantos.avance": "%s/%s encantamientos",
+  "misiones.encantos.faltan": "(te faltan: %s)"
 }

@@ -69,7 +69,12 @@ public class PantallaLista extends Screen implements DatosCliente.Actualizable {
         g.centeredText(font, Component.translatable("misiones.titulo", hechas, lista.size()).withStyle(ChatFormatting.GOLD), width / 2, 10, -1);
         MutableComponent info = Component.empty();
         int limite = DatosCliente.ajustes.getIntOr("limite", 0);
-        if (limite > 0) info.append(Component.translatable("misiones.limite.info", DatosCliente.activas, limite));
+        // Con la diaria prendida se ve el límite (para saber cuántas caben); apagada, solo las activas
+        if (DatosCliente.ajustes.getBooleanOr("diaria", true) && limite > 0) {
+            info.append(Component.translatable("misiones.limite.info", DatosCliente.activas, limite));
+        } else {
+            info.append(Component.translatable("misiones.limite.solo", DatosCliente.activas));
+        }
         if (DatosCliente.espera > 0) info.append("   ").append(Component.translatable("misiones.pantalla.espera", DatosCliente.espera));
         g.centeredText(font, info.withStyle(ChatFormatting.GRAY), width / 2, 21, -1);
 

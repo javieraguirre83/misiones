@@ -76,6 +76,7 @@
   "misiones.en_espera": "Llegaste al límite de misiones: la nueva queda en espera (%s en espera).",
   "misiones.espera.lista": "⏸ %s misión(es) en espera: llegan cuando termines o borres alguna.",
   "misiones.limite.info": "Activas: %s de %s",
+  "misiones.limite.solo": "Activas: %s",
   "misiones.limite.lleno": "Ya tienes el máximo de %s misiones activas. Termina o borra alguna, o cambia el límite con /misiones ajustes limite.",
   "misiones.limite.recortado": "Solo se generaron las que caben en tu límite de %s misiones activas.",
   "misiones.diaria": "📅 ¡Día %s! Te llegó la misión del día.",

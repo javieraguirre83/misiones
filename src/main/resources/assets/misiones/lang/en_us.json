@@ -76,6 +76,7 @@
   "misiones.en_espera": "You reached the mission limit: the new one is waiting (%s waiting).",
   "misiones.espera.lista": "⏸ %s mission(s) waiting: they arrive when you finish or delete one.",
   "misiones.limite.info": "Active: %s of %s",
+  "misiones.limite.solo": "Active: %s",
   "misiones.limite.lleno": "You already have the maximum of %s active missions. Finish or delete one, or change it with /misiones ajustes limite.",
   "misiones.limite.recortado": "Only the missions that fit your limit of %s active missions were generated.",
   "misiones.diaria": "📅 Day %s! Your daily mission arrived.",

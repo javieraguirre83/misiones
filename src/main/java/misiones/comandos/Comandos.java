@@ -248,7 +248,11 @@ public final class Comandos {
         }
         int espera = Datos.espera(player).size();
         if (espera > 0) ctx.getSource().sendSuccess(() -> Component.translatable("misiones.espera.lista", espera).withStyle(ChatFormatting.GRAY), false);
-        if (Ajustes.limite > 0) ctx.getSource().sendSuccess(() -> Component.translatable("misiones.limite.info", Gestor.activas(lista), Ajustes.limite).withStyle(ChatFormatting.DARK_GRAY), false);
+        if (Ajustes.diaria && Ajustes.limite > 0) {
+            ctx.getSource().sendSuccess(() -> Component.translatable("misiones.limite.info", Gestor.activas(lista), Ajustes.limite).withStyle(ChatFormatting.DARK_GRAY), false);
+        } else {
+            ctx.getSource().sendSuccess(() -> Component.translatable("misiones.limite.solo", Gestor.activas(lista)).withStyle(ChatFormatting.DARK_GRAY), false);
+        }
         return lista.size();
     }
 

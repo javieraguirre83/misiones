@@ -11,7 +11,7 @@ Generador de misiones para darle un **objetivo** a cada partida: desde "consigue
 
 ## ⬇️ Descargar
 
-**[Descargar el mod (.jar)](https://github.com/javieraguirre83/misiones/releases/download/ultima/Misiones-2.5.4-forge-26.2.jar)**
+**[Descargar el mod (.jar)](https://github.com/javieraguirre83/misiones/releases/download/ultima/Misiones-2.5.5-forge-26.2.jar)**
 
 1. Descarga el archivo `.jar` (si tenías una versión anterior, borra el `.jar` viejo de la carpeta `mods`).
 2. Abre la carpeta `mods`:
@@ -125,7 +125,7 @@ Cadenas de fábrica: **wither** (del hierro al Wither), **end** (hasta matar al 
 
 - Cada vez que empieza un nuevo día en Minecraft te llega **una misión nueva** (marcada con 📅).
 - El límite de misiones activas es **10**. Las completadas no cuentan. Si te llega una misión diaria o de cadena estando en el límite, se queda en espera.
-- Arriba de la lista: con la **misión diaria prendida** se ve **"Activas: 14 de 16"** (cuántas tienes y tu límite, para saber cuántas caben). Con la diaria **apagada** solo se ve **"Activas: 14"**.
+- Arriba de la lista se ve **"Misiones completadas: 2 de 16"** y **"Misiones pendientes: 14"**. Con la **misión diaria prendida**, la segunda línea agrega tu límite: **"Misiones pendientes: 14 (límite: 16)"**.
 - Las misiones que **agregas a mano** siempre entran, sin importar el límite.
 
 ## ⚙ Ajustes
